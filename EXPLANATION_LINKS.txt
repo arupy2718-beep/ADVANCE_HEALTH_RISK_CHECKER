@@ -1,0 +1,63 @@
+EXPLAINED BY GPT
+https://chatgpt.com/s/t_694ea46e0acc8191bf34ec21352183aa
+
+CODE OF PDF IN PYTHON
+from fpdf import FPDF
+
+# Create PDF
+pdf = FPDF()
+pdf.add_page()
+pdf.set_font("Arial", "B", 16)
+pdf.cell(0, 10, "Healthcare AI System - Explanation PDF", ln=True, align="C")
+pdf.ln(10)
+
+pdf.set_font("Arial", "B", 14)
+pdf.cell(0, 10, "1. Problem Statement", ln=True)
+pdf.set_font("Arial", "", 12)
+pdf.multi_cell(0, 8, "In the modern healthcare industry, early prediction of diseases like Diabetes, Heart Disease, and Liver Disease is critical. Doctors and patients need quick risk assessment, easy-to-understand reports, and visualization of risk. Manual diagnosis is time-consuming. AI can automate predictions and provide actionable insights.")
+pdf.ln(5)
+
+pdf.set_font("Arial", "B", 14)
+pdf.cell(0, 10, "2. Solution in Brief", ln=True)
+pdf.set_font("Arial", "", 12)
+pdf.multi_cell(0, 8, "We developed a Healthcare AI System that predicts the risk of multiple diseases based on patient details, provides risk level, percentage, explanation, generates a bar chart, and creates a PDF report. It uses RandomForestClassifier for predictions.")
+pdf.ln(5)
+
+pdf.set_font("Arial", "B", 14)
+pdf.cell(0, 10, "3. My Project in Brief", ln=True)
+pdf.set_font("Arial", "", 12)
+pdf.multi_cell(0, 8, "Technologies used: Python, JupyterLab, Pandas, NumPy, scikit-learn, Matplotlib, FPDF, Joblib. Workflow: 1. User selects disease, 2. User inputs patient details, 3. AI predicts risk, 4. Risk chart is displayed, 5. PDF report is generated.")
+pdf.ln(5)
+
+pdf.set_font("Arial", "B", 14)
+pdf.cell(0, 10, "4. How My Project Works", ln=True)
+pdf.set_font("Arial", "", 12)
+pdf.multi_cell(0, 8, "1. Models trained for Diabetes, Heart, Liver separately using RandomForestClassifier. 2. User interaction: run_healthcare_ai() starts, user chooses disease, inputs patient data, AI predicts risk. 3. Output: Risk level, percentage, explanation, chart, PDF report.")
+pdf.ln(5)
+
+pdf.set_font("Arial", "B", 14)
+pdf.cell(0, 10, "5. Line-by-Line Code Explanation", ln=True)
+pdf.set_font("Arial", "", 12)
+
+pdf.multi_cell(0, 8, "Imports: pandas, numpy, scikit-learn, matplotlib, joblib, fpdf.")
+pdf.multi_cell(0, 8, "train_model(): Reads CSV, splits X/y, trains RandomForestClassifier, returns model and feature columns.")
+pdf.multi_cell(0, 8, "predict_risk(): Uses model.predict_proba to calculate risk, determines Low/Moderate/High, returns level, risk %, explanation.")
+pdf.multi_cell(0, 8, "show_chart(): Displays bar chart of risk percentage.")
+pdf.multi_cell(0, 8, "generate_pdf(): Creates professional PDF report with disease, risk level, percentage, explanation.")
+pdf.multi_cell(0, 8, "run_healthcare_ai(): Main function. Instructions, disease selection, user input, prediction, chart, PDF. Single line to start the project.")
+pdf.ln(5)
+
+pdf.set_font("Arial", "B", 14)
+pdf.cell(0, 10, "6. Output Example", ln=True)
+pdf.set_font("Arial", "", 12)
+pdf.multi_cell(0, 8, "User Input Example (Diabetes):\nChoose Disease: 1\nEnter Patient Details: Pregnancies: 4, Glucose: 145, BloodPressure: 88, BMI: 36, Age: 50")
+pdf.multi_cell(0, 8, "Output:\n--- RESULT ---\nDisease: Diabetes\nRisk Level: High Risk\nRisk Percentage: 78.45%\nExplanation: Your risk is high. Please consult a doctor immediately.\nA bar chart is displayed showing risk percentage. PDF report is saved in reports/patient_report.pdf")
+
+pdf.set_font("Arial", "B", 14)
+pdf.cell(0, 10, "Key Points", ln=True)
+pdf.set_font("Arial", "", 12)
+pdf.multi_cell(0, 8, "- User-friendly: one function run_healthcare_ai()\n- Multi-disease: Diabetes, Heart, Liver\n- Risk calculation + explanation message\n- Visual chart + PDF report\n- Works in Anaconda JupyterLab without errors")
+
+# Save PDF
+pdf.output("Healthcare_AI_Explanation.pdf")
+print("PDF Generated: Healthcare_AI_Explanation.pdf")
